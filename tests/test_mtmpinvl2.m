@@ -66,6 +66,25 @@ check(all(abs(r.x(:)) < 1e-12), 'M8 reduced blocks at their bounds');
 check(throws(@() tmpinvl2('b_row', [1 1], 'b_col', [1 1], 'j', 1 + 1i)) && ...
       throws(@() tmpinvl2('b_row', ones(4, 1), 'b_col', ones(4, 1), 'reduced', [3 3], 'sweep_limit', 1 + 1i)), 'M9 complex');
 
+% 1.0.1: r > 1 and units in the reduced model
+M4 = zeros(4, 16); for k = 1:4, M4(k, (k - 1) * 4 + k) = 1; end
+kw = {'b_row', ones(4, 1), 'b_col', ones(4, 1), 'M', M4, 'b_val', ones(4, 1), ...
+      'bounds', [0 Inf]};
+check(throws(@() tmpinvl2(kw{:}, 'r', 2, 'reduced', [3 3])), '1.0.1 reduced r > 1');
+r = tmpinvl2(kw{:}, 'r', 1, 'reduced', [3 3]);
+check(max(abs(r.x(:) - reshape(eye(4), [], 1))) < 1e-6, '1.0.1 reduced r = 1');
+r = tmpinvl2(kw{:}, 'r', 2);
+check(max(abs(r.x(:) - reshape(eye(4), [], 1))) < 1e-8, '1.0.1 full r = 2');
+T4 = [7 1 4 0; 1 8 2 4; 0 2 9 3; 3 5 1 6];
+for s = [1 1e-4 1e-9 1e6]
+    r = tmpinvl2('b_row', sum(T4, 2) * s, 'b_col', sum(T4, 1)' * s, 'M', M4, ...
+            'b_val', diag(T4) * s, 'bounds', [0 Inf], 'reduced', [3 3]);
+    if s == 1, r0 = r; end
+    check(all(isfinite(r.x(:))) && isequal(r.sweeps, r0.sweeps) && ...
+          max(abs(r.x(:) / s - r0.x(:))) < 1e-6 * (1 + max(abs(r0.x(:)))), ...
+          sprintf('1.0.1 reduced units %g', s));
+end
+
 if isempty(fails)
     fprintf('mtmpinvl2: all %d tests passed\n', n);
 else

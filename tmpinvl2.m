@@ -72,8 +72,8 @@ function result = tmpinvl2(varargin)
 %     'sweep_limit' : integer, default = 100
 %       Maximum number of block sweeps in the reduced model (ignored in the
 %       full model). The sweeps stop when the largest change of a cell
-%       between two sweeps is below tolerance * max(1, max |x|); if this is
-%       not reached within sweep_limit sweeps, a warning is issued and the
+%       between two sweeps is below tolerance * max |x| (tolerance for a
+%       zero table); if this is not reached within sweep_limit sweeps, a warning is issued and the
 %       last table is returned. The number of sweeps performed is
 %       result.sweeps.
 %
@@ -132,7 +132,8 @@ function result = tmpinvl2(varargin)
 %       Number of refinement iterations for the pseudoinverse-based
 %       estimator (used only with model rows M). For r > 1, the misfit of
 %       the model rows is moved into residual slacks, which changes the
-%       estimator.
+%       estimator. In the reduced model with more than one block, only
+%       r = 1 is supported (an error otherwise).
 %
 %     'final' : logical or [], default = [] (true)
 %       If true, Step 2 (the convex correction) is solved; if false, x is
@@ -305,6 +306,19 @@ else
         error('mtmpinvl2:input', ['Grouped totals (i, j > 1) are not ' ...
               'supported in the reduced model.']);
     end
+    % the residual-sign refinement (r > 1) builds the slacks of a block from
+    % the residuals of that block, which change between the block updates,
+    % so that the sweeps do not minimize a common objective (a 4x4 table
+    % with unit totals and a known unit diagonal, x >= 0, whose only
+    % solution is the identity, gave 0.625 on the diagonal with reduced =
+    % [3 3], r = 2 and every block 'optimal'); one block is the full model;
+    % an invalid r is left to CLSP
+    if isnumeric(o.r) && isscalar(o.r) && isreal(o.r) && isfinite(o.r) && ...
+            o.r > 1 && (m > red(1) - 1 || p > red(2) - 1)
+        error('mtmpinvl2:input', ['r > 1 (the residual-sign refinement) is not ' ...
+              'supported in the reduced model with more than one block; ' ...
+              'use r = 1 or the full model.']);
+    end
     sweep_limit = whole_(o.sweep_limit, 'sweep_limit');
     m_sub = red(1) - 1; p_sub = red(2) - 1;
     if zd                                              % not processed by CLSP
@@ -382,7 +396,11 @@ else
             rep(rs, cs) = fail_(tmp);
         end
         change = max(abs(x(:) - x_prev(:)));
-        if change < o.tolerance * max(1, max(abs(x(:))))
+        % relative to the table (1 if it is 0): with max(1, max|x|), a
+        % table in units of 1e-9 stopped after one sweep
+        x_max = max(abs(x(:)));
+        if x_max <= 0, x_max = 1; end
+        if change < o.tolerance * x_max
             converged = true;
             break;
         end
