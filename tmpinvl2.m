@@ -8,7 +8,7 @@ function result = tmpinvl2(varargin)
 %   Estimate an m-by-p table from its row and column totals. A full model
 %   is one allocation problem of CLSPL2. A reduced model fits contiguous
 %   blocks in turn. Both use dense double precision and require mclspl2
-%   1.1.1 on the path (MATLAB R2016b or later or GNU Octave 11.3; tested
+%   1.1.2 on the path (MATLAB R2016b or later or GNU Octave 11.3; tested
 %   on R2026b, R2025b and Octave 11.3, not on R2016b itself).
 %   No toolbox is required. The reference is rtmpinv 3.1.0 at alpha = 1.
 %
