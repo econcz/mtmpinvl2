@@ -1,0 +1,20 @@
+# Changelog
+
+All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+
+## [1.0.0] – 2026-12-06
+
+Toolbox-free MATLAB implementation of rtmpinv 3.1.0 and pytmpinv 5.1.0 at α = 1. Requires mclspl2 1.0.0 (2026-12-06) and MATLAB R2016b or later or GNU Octave 11.3 (tested on R2026b, R2025b and Octave 11.3, not on R2016b itself). The preparation of version 1.0.0 — code, tests and documentation — was assisted by Claude (Anthropic), an AI assistant.
+
+### Added
+
+- `tmpinvl2` estimates a table from totals and linear observations. The full model supports grouped or inequality totals, per-cell bounds and a soft or exact zero diagonal. Bounds are enforced by mclspl2. Optional symmetrization and `replace_value` apply to the returned table; `model` retains the underlying fit.
+- The reduced model fits blocks to the remaining totals in row-block order. Repeated observations retain their individual weights. Changes are checked per cell with a rounding floor; steady contractions are extrapolated with rollback. Residual-sign refinement (`r` > 1) requires a full fit or a single block.
+- `converged` records whether the sweeps settled without failed final blocks or replaced cells. `check.change` reports the stopping criterion. `check.residual` measures the largest normalized residual after symmetry and is `NaN` after replacement. A settled fit can miss a total or known cell.
+- `Z`, `rcond` and `scale` are forwarded to each fit. The final bound check uses the backend's validated double-precision tolerance. With `uint8(1)` the old mixed-type arithmetic raised `MATLAB:mixedClasses` or saturated an infinite upper bound at 255 in Octave, marking valid cells of 1000 as missing.
+- `help tmpinvl2` and the README document the options, return fields, numerical limits and examples. The regression suite checks independent fits, mixed-scale tables, warnings and replacement behavior using frozen fixtures where convergence depends on the data.
+
+### Fixed
+
+- The test suite no longer selects a field directly from a function result (e.g. `tmpinvl2(...).x`), which requires R2019b; the 27 such selections call a local helper `field_` instead, so that each call is still evaluated in place and `&&` and `||` still short-circuit. No production function uses a feature newer than R2016b, but R2016b itself has not been run (found in the third independent review).
