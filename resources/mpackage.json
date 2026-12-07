@@ -1,0 +1,25 @@
+{
+    "name": "mtmpinvl2",
+    "version": "1.1.1",
+    "id": "022acc77-25ff-42e0-bc96-a2f4335cd2ac",
+    "formerNames": [],
+    "displayName": "mtmpinvl2: Tabular Matrix Problems via Pseudoinverse Estimation (TMPinv) at alpha = 1",
+    "summary": "Tabular Matrix Problems via Pseudoinverse Estimation (TMPinv) at alpha = 1",
+    "description": "Tabular Matrix Problems via Pseudoinverse Estimation (TMPinv) at alpha = 1 in MATLAB or GNU Octave, built on mclspl2, without toolboxes: the implementation of rtmpinv 3.1.0 and pytmpinv 5.1.0 at alpha = 1. Written for MATLAB R2016b or later; tested on R2025b, R2026b and GNU Octave 11.3. Documentation: README.md and https://github.com/econcz/mtmpinvl2.",
+    "provider": {
+        "name": "Ilya Bolotov",
+        "organization": "",
+        "email": "",
+        "url": "https://github.com/econcz"
+    },
+    "folders": [],
+    "dependencies": [
+        {
+            "name": "mclspl2",
+            "compatibleVersions": ">=1.1.1",
+            "id": "58694ce2-4f46-4d50-84a1-9a6b678a34d3"
+        }
+    ],
+    "releaseCompatibility": ">=R2016b",
+    "schemaVersion": "1.1.0"
+}
