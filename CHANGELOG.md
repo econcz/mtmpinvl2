@@ -3,6 +3,16 @@
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [1.1.0] – 2026-12-07
+
+Version 1.0.0 republished under a new number for MATLAB Central File Exchange, which does not accept a version twice. The code and the results are unchanged.
+
+### Changed
+
+- The version references in the help text, README and test headers name 1.1.0.
+- The documentation and the package metadata (MATLAB toolbox, conda and GNU Octave) name mclspl2 1.1.0 as the dependency.
+
+
 ## [1.0.0] – 2026-12-06
 
 Toolbox-free MATLAB implementation of rtmpinv 3.1.0 and pytmpinv 5.1.0 at α = 1. Requires mclspl2 1.0.0 (2026-12-06) and MATLAB R2016b or later or GNU Octave 11.3 (tested on R2026b, R2025b and Octave 11.3, not on R2016b itself). The preparation of version 1.0.0 — code, tests and documentation — was assisted by Claude (Anthropic), an AI assistant.

@@ -8,7 +8,7 @@ TMPinv solves systems with row and column constraints, block structure and optio
 
 Bounds on the cells (e.g. non-negativity, upper limits or fixed cells) are enforced exactly by CLSP; the totals and known values are fitted in least squares (see [How TMPinv Works](#how-tmpinv-works) and [Limitations](#limitations)). All calculations use double precision.
 
-The method is described in [Bolotov (2025)](#bibliography). mtmpinvl2 1.0.0 implements the methodology of [rtmpinv 3.1.0](https://cran.r-project.org/package=rtmpinv) and [pytmpinv 5.1.0](https://github.com/econcz/pytmpinv) at α = 1 using [mclspl2 1.0.0](https://github.com/econcz/mclspl2). The corresponding Julia and Stata implementations are [TMPinv.jl](https://github.com/econcz/TMPinv.jl) and [Stata's tmpinvl2](https://github.com/econcz/stata-tmpinvl2).
+The method is described in [Bolotov (2025)](#bibliography). mtmpinvl2 1.1.0 implements the methodology of [rtmpinv 3.1.0](https://cran.r-project.org/package=rtmpinv) and [pytmpinv 5.1.0](https://github.com/econcz/pytmpinv) at α = 1 using [mclspl2 1.1.0](https://github.com/econcz/mclspl2). The corresponding Julia and Stata implementations are [TMPinv.jl](https://github.com/econcz/TMPinv.jl) and [Stata's tmpinvl2](https://github.com/econcz/stata-tmpinvl2).
 
 The full version (every α, Optimization Toolbox) is [mtmpinv](https://github.com/econcz/mtmpinv). The [MATLAB-specific differences](#matlab-specific-differences) are listed below. Changes between versions are listed in [CHANGELOG.md](CHANGELOG.md).
 
@@ -28,7 +28,7 @@ The full version (every α, Optimization Toolbox) is [mtmpinv](https://github.co
 - [Warnings and Troubleshooting](#warnings-and-troubleshooting)
 - [Limitations](#limitations)
 - [MATLAB-Specific Differences](#matlab-specific-differences)
-- [What's New in 1.0.0](#whats-new-in-100)
+- [What's New in 1.1.0](#whats-new-in-110)
 - [Citing](#citing)
 - [Acknowledgments](#acknowledgments) · [Bibliography](#bibliography) · [License](#license)
 
@@ -39,7 +39,7 @@ addpath('path/to/mclspl2')
 addpath('path/to/mtmpinvl2')
 ```
 
-Use MATLAB R2016b or later (no toolboxes) or GNU Octave 11.3; the release was tested on MATLAB R2026b and R2025b and on GNU Octave 11.3, not on R2016b itself. Add both folders to the path. Use the 2026-12-06 release of mclspl2 1.0.0 for its componentwise tolerances and Ridge polish. Run `help tmpinvl2` for the function reference.
+Use MATLAB R2016b or later (no toolboxes) or GNU Octave 11.3; the release was tested on MATLAB R2026b and R2025b and on GNU Octave 11.3, not on R2016b itself. Add both folders to the path. Use mclspl2 1.1.0 for its componentwise tolerances and Ridge polish. Run `help tmpinvl2` for the function reference.
 
 ## How TMPinv Works
 
@@ -176,7 +176,7 @@ The default `NaN` marks these cells as missing; `[]` keeps the estimate and leav
 
 ## Examples
 
-Each example is self-contained. Output is from MATLAB R2026b on macOS arm64 with mtmpinvl2 1.0.0 and mclspl2 1.0.0. The examples also ran on MATLAB R2025b and GNU Octave 11.3. Octave's seeded random draws can differ.
+Each example is self-contained. Output is from MATLAB R2026b on macOS arm64 with mtmpinvl2 1.1.0 and mclspl2 1.1.0. The examples also ran on MATLAB R2025b and GNU Octave 11.3. Octave's seeded random draws can differ.
 
 ### 1. Quick Example: an Input-Output-Type Table with x ≥ 0 and Known Cells
 
@@ -800,7 +800,7 @@ A numerical step that does not reach its target issues a warning (`mtmpinvl2:war
 
 ## MATLAB-Specific Differences
 
-mtmpinvl2 1.0.0 follows rtmpinv 3.1.0 at α = 1. The main differences are:
+mtmpinvl2 1.1.0 follows rtmpinv 3.1.0 at α = 1. The main differences are:
 
 - **α = 1 only.** There is no Lasso or Elastic Net (use mtmpinv); `'alpha'` must be empty or 1, and `'solver'` is not an option.
 - **Inputs.** Name-value pairs replace named R arguments. Use `[]` for an absent option and `NaN` for a missing replacement. Bounds are a numeric row pair or an (m·p) × 2 matrix. Indices start at 1. Sparse or logical table data are used as dense doubles.
@@ -822,7 +822,9 @@ Against pytmpinv 5.1.0 on the same inputs the largest scaled table difference wa
 addpath('path/to/mtmpinvl2/tests'); test_mtmpinvl2
 ```
 
-## What's New in 1.0.0
+## What's New in 1.1.0
+
+Version 1.1.0 republishes version 1.0.0 (2026-12-06) under a new number for MATLAB Central File Exchange, which does not accept a version twice; the code and the results are unchanged, and the version references in the documentation are updated. Its dependencies are mclspl2 1.1.0. The notes of version 1.0.0 follow.
 
 The 2026-12-06 release includes full and reduced Ridge fits with the componentwise checks of mclspl2. The reduced model measures changes per cell, accelerates steady contractions and reports `converged`, `check.change` and `check.residual`. For `diag([1e8 1 1 1])` with known diagonal cells, nonnegative bounds and `[3 3]` blocks, the unit entries are recovered in 27 sweeps even after rescaling the table by 10¹⁶⁰. See [CHANGELOG.md](CHANGELOG.md).
 
@@ -834,7 +836,7 @@ Bolotov, I. (2025). CLSP: Linear Algebra Foundations of a Modular Two-Step Conve
 
 and the version of the package you used:
 
-mtmpinvl2, version 1.0.0: Tabular Matrix Problems via Pseudoinverse Estimation [MATLAB package]. [https://github.com/econcz/mtmpinvl2](https://github.com/econcz/mtmpinvl2)
+mtmpinvl2, version 1.1.0: Tabular Matrix Problems via Pseudoinverse Estimation [MATLAB package]. [https://github.com/econcz/mtmpinvl2](https://github.com/econcz/mtmpinvl2)
 
 ```bibtex
 @article{bolotov2025clsp,
@@ -851,7 +853,7 @@ mtmpinvl2, version 1.0.0: Tabular Matrix Problems via Pseudoinverse Estimation [
 
 @manual{mtmpinvl2,
   title   = {{mtmpinvl2}: Tabular Matrix Problems via Pseudoinverse Estimation},
-  note    = {MATLAB package version 1.0.0},
+  note    = {MATLAB package version 1.1.0},
   url     = {https://github.com/econcz/mtmpinvl2}
 }
 ```

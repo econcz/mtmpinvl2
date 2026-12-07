@@ -1,5 +1,5 @@
 function test_mtmpinvl2()
-%TEST_MTMPINVL2 Regression and acceptance tests of mtmpinvl2 1.0.0 (MATLAB
+%TEST_MTMPINVL2 Regression and acceptance tests of mtmpinvl2 1.1.0 (MATLAB
 %   and GNU Octave): a port of the tests of rtmpinv 3.1.0 (itself ported
 %   from the tests of pytmpinv 5.1.0) at alpha = 1, with the regressions of
 %   rtmpinv 3.0.1 and 3.1.0 and the MATLAB-specific input checks. The
@@ -40,7 +40,7 @@ D8 = diag([1e8 1 1 1]);                                % mixed scales
 % 0. Backend under test
 r = tmpinvl2('b_row', B_ROW, 'b_col', B_COL, 'bounds', [0 Inf]);
 check(isfield(r.model.status, 'retry') && islogical(r.model.status.polish), ...
-      '0 mclspl2 1.0.0 (retry, logical polish)');
+      '0 mclspl2 1.1.0 (retry, logical polish)');
 
 % 1. Full model with known totals
 res = tmpinvl2('b_row', B_ROW, 'b_col', B_COL);
