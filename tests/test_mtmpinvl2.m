@@ -1,5 +1,5 @@
 function test_mtmpinvl2()
-%TEST_MTMPINVL2 Regression and acceptance tests of mtmpinvl2 1.1.2 (MATLAB
+%TEST_MTMPINVL2 Regression and acceptance tests of mtmpinvl2 1.1.4 (MATLAB
 %   and GNU Octave): a port of the tests of rtmpinv 3.1.0 (itself ported
 %   from the tests of pytmpinv 5.1.0) at alpha = 1, with the regressions of
 %   rtmpinv 3.0.1 and 3.1.0 and the MATLAB-specific input checks. The
